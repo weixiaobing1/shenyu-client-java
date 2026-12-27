@@ -138,8 +138,9 @@ public class SpringMvcClientEventListenerTest {
             verify(applicationContext, never()).getBeansWithAnnotation(any());
             verify(publisher, atLeastOnce()).publishEvent(any(MetaDataRegisterDTO.class));
             verify(publisher, never()).publishEvent(any(URIRegisterDTO.class));
+        } finally {
+            registerUtilsMockedStatic.close();
         }
-        registerUtilsMockedStatic.close();
     }
 
     @ParameterizedTest
@@ -156,8 +157,9 @@ public class SpringMvcClientEventListenerTest {
             verify(publisher, times(1)).publishEvent(any(MetaDataRegisterDTO.class));
             // URI payload only in local discovery mode
             verify(publisher, times("local".equals(discoveryType) ? 1 : 0)).publishEvent(any(URIRegisterDTO.class));
+        } finally {
+            registerUtilsMockedStatic.close();
         }
-        registerUtilsMockedStatic.close();
     }
 
     @Test
